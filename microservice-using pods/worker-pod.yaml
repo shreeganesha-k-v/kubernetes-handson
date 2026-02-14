@@ -1,0 +1,21 @@
+# Assume redis is running in a container named "redis" listens to port 6379
+# voting -app service is running in a container named "voting-app" listens to port 5000
+# results -app service is running in a container named "results-app" listens to port 5001
+# worker service is running in a container named "worker" listens to port 5002
+# docker commads to accomplish above are as follows:
+# docker run -d --name redis redis
+# docker run -d --name voting-app -p 5000:5000 --link redis:redis voting-app-image , link is to connect voting-app to redis container
+# docker run -d --name results-app -p 5001:5001 results-app-image
+# docker run -d --name worker -p 5002:5002 --link redis:redis --link db:db worker-image
+# but using link is deprecated, so we will use docker network to connect the containers
+# docker network create voting-network
+# Now we will deploy these containers in a kuberenetes cluster using a yaml file
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker-pod
+spec:
+  containers:
+   - name: worker
+     image: worker-image # No port because worker is not exposing any port, it is just consuming messages from redis and writing to db
+     

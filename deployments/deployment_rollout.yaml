@@ -1,0 +1,29 @@
+# When u first create a deployment, it will create a replica set and the replica set will create the pods. When u update the deployment, it will create a new replica set with the updated configuration and gradually replace the old replica set. This allows for zero-downtime updates, as the new pods will be created and become ready before the old pods are terminated. If something goes wrong with the new deployment, you can easily roll back to the previous version. Kubernetes keeps track of the deployment history, allowing you to revert to a previous state if needed.
+# Self-healing: If any of the pods managed by a deployment fail or become unresponsive
+# , Kubernetes will automatically create new pods to replace them, ensuring that the desired number of replicas is always maintained.
+# Scaling: You can easily scale the number of replicas in a deployment up or down using the kubectl scale command or by updating the deployment configuration. Kubernetes will automatically create or terminate pods to match the desired number of replicas.
+# Rollback: If something goes wrong with the new deployment, you can easily roll back to the previous version. Kubernetes keeps track of the deployment history, allowing you to revert to a previous state if needed.
+# If you want to update the deployment, you can use the kubectl apply command with the updated YAML file. Kubernetes will create a new replica set with the updated configuration and gradually replace the old replica set. This allows for zero-downtime updates, as the new pods will be created and become ready before the old pods are terminated. If something goes wrong with the new deployment, you can easily roll back to the previous version using the kubectl rollout undo command. Kubernetes keeps track of the deployment history, allowing you to revert to a previous state if needed.
+# Rolling updates: When you update a deployment, Kubernetes will create new pods with the updated configuration and gradually replace the old pods. This allows for zero-downtime updates, as the new pods will be created and become ready before the old pods are terminated.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-deployment
+  labels:
+   app: myapp
+   type: frontend
+spec:
+ template:
+  metadata: #POD metadata
+    name: myapp-rc
+    labels:
+     app: myapp
+     type: frontend
+  spec: # POD definition
+   containers:
+     - name: nginx-2
+       image: nginx
+ replicas: 3
+ selector: # this is difference between replication controoler and replica set 
+  matchLabels:
+    type: frontend

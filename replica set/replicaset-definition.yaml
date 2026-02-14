@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ReplicaSet
+metadata:
+  name: myapp-replicaset
+  labels:
+   app: myapp
+   type: frontend
+spec:
+ template:
+  metadata: #POD metadata
+    name: myapp-rc
+    labels:
+     app: myapp
+     type: frontend
+  spec: # POD definition
+   containers:
+     - name: nginx-2
+       image: nginx
+ replicas: 3
+ selector: # this is difference between replication controoler and replica set 
+  matchLabels:
+    type: frontend
+# Major difference between replication controller and replica set is that replication controller uses "selector" field to match the pods, while replica set uses "matchLabels" field to match the pods.
+# The "selector" field in replication controller is a simple key-value pair that matches the labels of the pods, while the "matchLabels" field in replica set is a more flexible and powerful way to match the pods based on their labels.
+# Replica set doesnt create pods directly, it creates replication controller which in turn creates pods. Replica set is a higher level abstraction that provides more features and flexibility than replication controller.
+# Replica set doesnt create new pods if the existing pods are already running and healthy, while replication controller will create new pods if the existing pods are not running or healthy.
+# scale up and down the replica set
+# kubectl scale replicaset myapp-replicaset --replicas=5
+# If any one pod goes down, the replica set will automatically create a new pod to replace it, ensuring that the desired number of replicas is always maintained. This provides high availability and fault tolerance for the application.
+# If 3 pods are running and healthy, and you scale down to 2 replicas, the replica set will terminate one of the existing pods to reduce the number of replicas to 2. If you scale up to 4 replicas, the replica set will create a new pod to increase the number of replicas to 4. This allows you to easily manage the number of replicas for your application based on your needs.

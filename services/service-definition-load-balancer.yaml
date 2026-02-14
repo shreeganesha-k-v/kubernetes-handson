@@ -1,0 +1,2 @@
+# Kuberenets supports load balance of native cloud provider, such as AWS ELB, GCP LB, Azure LB, etc. It also supports load balance of on-premises environment by using MetalLB.
+# This file defines the service for the application when there are multiple pods and we want to expose the application to the outside world. In this case, we are using a LoadBalancer service which will create an external load balancer in the cloud provider and route traffic to the pods.

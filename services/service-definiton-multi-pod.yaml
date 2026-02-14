@@ -1,0 +1,14 @@
+# If there are many pods created using a replicaset or a deployment, we can use a service to expose all those pods under a single IP address and port. This file defines the service for the application when there are multiple pods.
+# Algorithm used by the service to route traffic to the pods is called "Round Robin". This means that the service will route traffic to the pods in a circular manner, ensuring that each pod receives an equal amount of traffic over time.
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  type: NodePort
+  ports:
+    - targetPort: 80 # The port on which the application is running inside the pod
+      port: 80 # The port on which the service will be exposed inside the cluster
+      nodePort: 30007 # The port on which the service will be exposed on each node , this is port on worker node on which application will be accessible from outside the cluster
+  selector:
+    app: nginx # This selector will match the pods with the label "app: nginx" defined in the pod.yaml file, allowing the service to route traffic to those pods.

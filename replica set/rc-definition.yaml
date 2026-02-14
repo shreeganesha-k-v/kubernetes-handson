@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ReplicationController
+metadata: # Metadata for replication controller
+  name: myapp-rc
+  labels:
+   app: myapp
+   type: frontend
+spec:
+  template:
+   metadata: #POD metadata
+    name: myapp-rc
+    labels:
+     app: myapp
+     type: frontend
+   spec: # POD definition
+    containers:
+     - name: nginx-2
+       image: nginx
+  replicas: 3

@@ -1,0 +1,16 @@
+# In full stack there could be a set of pods running front end other backend , other redis or other database and we can use service to expose those pods under a single IP address and port. This file defines the service for the application when there is only one pod.
+# Each POD has a IP but that IP is not accessible outside the cluster. To access the application running inside the pod, we need to create a service that will expose the pod's IP and port to the outside world. In this case, we are using a ClusterIP service which will expose the application on a cluster-internal IP address. This means that the service will only be accessible within the cluster and not from outside.
+# The service will route traffic to the pod using the "Round Robin" algorithm, which means that if there are multiple pods with the same label, the service will route traffic to them in a circular manner, ensuring that each pod receives an equal amount of traffic over time.
+# This would be service for frontend application which is running on port 80 inside the pod and we want to expose it on port 80 inside the cluster. The selector "app: frontend" will match the pods with the label "app: frontend" defined in the pod.yaml file, allowing the service to route traffic to those pods.
+# Similalrly we can create service for backend application and other applications running inside the cluster.
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  type: ClusterIP # This service will be accessible only within the cluster
+  ports:
+    - targetPort: 80 # The port on which the application is running inside the pod
+      port: 80 # The port on which the service will be exposed inside the cluster
+  selector:
+    app: frontend # This selector will match the pods with the label "app: frontend" defined in the pod.yaml file, allowing the service to route traffic to those pods.

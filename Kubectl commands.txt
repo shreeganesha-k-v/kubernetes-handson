@@ -1,0 +1,127 @@
+Cluster info & basic checks:
+
+kubectl cluster-info
+kubectl version
+kubectl config view
+kubectl get nodes
+
+
+Viewing resources:
+
+kubectl get pods
+kubectl get services
+kubectl get deployments
+kubectl get namespaces
+kubectl get all
+
+kubectl get pods -A        # all namespaces
+kubectl get pods -o wide   # more details
+
+kubectl set image deployment/<deployment-name> <contaner-name>=<new-image-name> # kubectl set image deployment/my-deployment nginxcontainer=nginx2:123
+
+
+Describe resources (debugging):
+
+kubectl describe pod <pod-name>
+kubectl describe deployment <name>
+kubectl describe node <node-name>
+
+
+Create & deploy applications:
+
+kubectl run <pod-name> --image=<image-name>
+kubectl apply -f file.yaml
+kubectl create -f file.yaml
+kubectl delete -f file.yaml
+
+kubectl apply -f deployment.yaml
+
+kubectl create -f file.yaml --record # this will record u can view using history
+
+
+Delete resources:
+
+kubectl delete pod <name>
+kubectl delete deployment <name>
+kubectl delete service <name>
+kubectl delete pods --all
+kubectl delete pods --all -n <namespace>
+
+
+Logs & debugging containers:
+
+kubectl logs <pod-name>
+kubectl logs -f <pod-name>
+kubectl logs <pod> -c <container>  # for multi-container pods
+
+
+Execute commands inside a pod:
+
+kubectl exec -it <pod-name> -- /bin/sh
+kubectl exec -it <pod-name> -- /bin/bash
+kubectl exec <pod-name> -- ls
+
+
+Port forwarding:
+
+kubectl port-forward pod/<pod-name> 8080:80
+kubectl port-forward service/<service-name> 8080:80
+
+
+Scaling deployments:
+
+kubectl scale deployment <name> --replicas=3
+
+
+Rollouts (deployment updates):
+
+kubectl rollout status deployment/<name>
+kubectl rollout history deployment/<name>
+kubectl rollout undo deployment/<name>
+
+Editing live resources:
+
+kubectl edit deployment <name>
+kubectl edit service <name>
+
+
+Namespaces:
+
+kubectl get ns
+kubectl create ns dev
+kubectl delete ns dev
+kubectl get pods -n dev
+
+
+Resource monitoring:
+
+kubectl top pod
+kubectl top node
+
+
+Labeling & annotations:
+
+kubectl label pod <pod-name> env=prod
+kubectl annotate pod <pod-name> owner=teamA
+
+
+ConfigMaps & Secrets:
+
+kubectl get configmap
+kubectl create configmap my-config --from-file=config.txt
+kubectl get secrets
+kubectl create secret generic my-secret --from-literal=password=1234
+
+
+Short aliases (common shortcuts):
+
+kubectl get po        # pods
+kubectl get svc       # services
+kubectl get deploy    # deployments
+kubectl get ns        # namespaces
+
+
+Help & documentation:
+
+kubectl help
+kubectl get pods --help
