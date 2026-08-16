@@ -125,3 +125,10 @@ Help & documentation:
 
 kubectl help
 kubectl get pods --help
+----------------------------------------------------------------------------------------------------------
+minikube start --driver=virtualbox
+minikube start --driver=docker
+minikube status
+minikube profile list
+minikube delete
+minikube delete --all --purge
